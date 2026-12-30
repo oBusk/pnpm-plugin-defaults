@@ -38,6 +38,7 @@ const EXPECTED = {
   saveTypes: true,
   lockfile: { includeResolutionSettings: true },
   update: { githubActions: true },
+  permissions: { unused: 'prune', rules: {} },
   hoistPattern: [],
 }
 
@@ -119,6 +120,30 @@ module.exports = {
     'Expected update.githubActions: false to be respected',
   )
   console.log('update.githubActions defaults to true and respects false')
+
+  // The probe discards the plugin's changes, so load the plugin itself.
+  const workspaceFile = join(fixture, 'pnpm-workspace.yaml')
+  const installWithPlugin = (settings) => {
+    writeFileSync(
+      workspaceFile,
+      `pnpmfile: ${JSON.stringify(plugin)}\n${settings}`,
+    )
+    pnpm('install --no-frozen-lockfile')
+    return readFileSync(workspaceFile, 'utf8')
+  }
+  assert.doesNotMatch(
+    installWithPlugin('allowBuilds:\n  not-installed: true\n'),
+    /not-installed/,
+    'Expected unused allowBuilds entries to be pruned',
+  )
+  assert.match(
+    installWithPlugin(
+      'permissions:\n  unused: ignore\n  rules:\n    not-installed:\n      build: true\n',
+    ),
+    /not-installed/,
+    'Expected permissions.unused: ignore to be respected',
+  )
+  console.log('permissions.unused defaults to prune and respects ignore')
 } finally {
   rmSync(fixture, { recursive: true, force: true })
 }

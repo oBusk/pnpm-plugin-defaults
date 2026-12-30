@@ -30,6 +30,11 @@ module.exports = {
       if (config.update?.githubActions !== false) {
         config.update = { ...config.update, githubActions: true }
       }
+      // pnpm rejects `unused` without `rules`, and passes `permissions` either as
+      // a plain map of packages or, when `unused` is set, already grouped.
+      config.permissions = config.permissions?.unused
+        ? config.permissions
+        : { unused: 'prune', rules: config.permissions ?? {} }
       if (config.hoistPattern?.length === 1 && config.hoistPattern[0] === '*') {
         config.hoistPattern = []
       }
