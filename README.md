@@ -14,6 +14,7 @@
 - Sets [trustPolicy](https://pnpm.io/settings/dependency-resolution#trustpolicy) to `no-downgrade`
 - Sets [trustPolicyExcludePrune](https://pnpm.io/settings/dependency-resolution#trustpolicyexcludeprune) to `true`.
 - Sets [catalogPrune](https://pnpm.io/settings/other#catalogprune) to `true`, the same as [catalog.unused](https://pnpm.io/settings/other#catalogentries-and-catalogunused) `prune`.
+- Sets [permissions.unused](https://pnpm.io/settings/build#permissionsrules-and-permissionsunused) to `prune`, unless the project sets it.
 - Sets [hoistPattern](https://pnpm.io/settings/node-modules#hoistpattern) to an empty array, disabling hoisting.
 - Sets [resolutionMode](https://pnpm.io/settings/other#resolutionmode) to `lowest-direct`.
 - Sets [addMissingPeerTypes](https://pnpm.io/settings/peer-dependencies#addmissingpeertypes) to `true`.
